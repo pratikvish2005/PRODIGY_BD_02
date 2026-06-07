@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Basic REST API UI</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="panel hero-panel">
+        <p class="eyebrow">Internship Project</p>
+        <h1>Basic REST API Dashboard</h1>
+        <p class="subtitle">Create, view, update, and delete users through a simple browser interface.</p>
+        <div class="badge-row">
+          <span class="badge">Express.js</span>
+          <span class="badge">UUID</span>
+          <span class="badge">In-memory Storage</span>
+        </div>
+      </section>
+
+      <section class="panel form-panel">
+        <h2 id="formTitle">Add New User</h2>
+        <form id="userForm" class="user-form">
+          <input type="hidden" id="userId" />
+          <label>
+            Name
+            <input type="text" id="name" placeholder="Enter full name" required />
+          </label>
+          <label>
+            Email
+            <input type="email" id="email" placeholder="Enter email address" required />
+          </label>
+          <label>
+            Age
+            <input type="number" id="age" min="1" placeholder="Enter age" required />
+          </label>
+          <div class="button-row">
+            <button type="submit" class="primary-btn" id="submitBtn">Create User</button>
+            <button type="button" class="ghost-btn" id="resetBtn">Reset</button>
+          </div>
+        </form>
+        <p id="statusMessage" class="status-message" aria-live="polite"></p>
+      </section>
+
+      <section class="panel list-panel">
+        <div class="list-header">
+          <div>
+            <p class="eyebrow">Users</p>
+            <h2>Current Records</h2>
+          </div>
+          <button id="refreshBtn" class="ghost-btn">Refresh</button>
+        </div>
+        <div id="usersList" class="users-grid"></div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
