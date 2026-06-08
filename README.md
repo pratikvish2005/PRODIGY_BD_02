@@ -1,115 +1,83 @@
-# Basic REST API with CRUD Operations
+# MongoDB REST API for User Management
 
-A production-ready Node.js and Express.js API for managing users with in-memory storage, UUID-based IDs, input validation, and centralized error handling.
+A production-ready Node.js + Express REST API that stores users in MongoDB using Mongoose ODM, with centralized validation, async/await controllers, and professional project organization for internship submission.
 
 ## Features
 
-- Create, read, update, and delete users
-- UUID-based user IDs
-- Email format validation
-- Positive age validation
-- Centralized error handling
-- In-memory storage only (no database)
-- Ready for local testing with Postman or curl
+- MongoDB persistence with Mongoose ODM
+- CRUD endpoints for users
+- Environment-based MongoDB connection settings
+- Input validation and user-friendly error handling
+- Async/await throughout the API
+- Centralized error middleware and route organization
+- Static front-end served from the public folder
 
 ## Tech Stack
 
 - Node.js
 - Express.js
-- UUID
+- MongoDB
+- Mongoose
+- dotenv
 
 ## Project Structure
 
 basic-rest-api/
-├── server.js
+├── config/
+│   └── db.js
+├── controllers/
+│   └── userController.js
+├── middleware/
+│   ├── asyncHandler.js
+│   ├── errorHandler.js
+│   └── notFound.js
+├── models/
+│   └── User.js
+├── public/
+│   ├── app.js
+│   ├── index.html
+│   └── styles.css
+├── routes/
+│   └── userRoutes.js
+├── .env
 ├── package.json
-└── README.md
+└── server.js
 
-## Installation
+## Setup Instructions
 
-1. Navigate to the project folder:
-   ```bash
-   cd "Basic REST API"
-   ```
-2. Install dependencies:
+1. Install dependencies:
    ```bash
    npm install
    ```
+2. Start a local MongoDB instance on port 27017, or update the value in `.env` to your own Atlas connection string.
+3. Start the API:
+   ```bash
+   npm start
+   ```
+4. Open the app at:
+   ```text
+   http://localhost:3000
+   ```
 
-## Run the Application
+## Environment Variables
 
-Start the server:
+The project uses `.env` for configuration:
 
-```bash
-npm start
-```
-
-For development mode with auto-reload:
-
-```bash
-npm run dev
-```
-
-The app will run at:
-
-```text
-http://localhost:3000
+```env
+PORT=3000
+MONGODB_URI=mongodb://127.0.0.1:27017/basic-rest-api
 ```
 
 ## API Endpoints
 
-### Health Check
+- POST /users
+- GET /users
+- GET /users/:id
+- PUT /users/:id
+- DELETE /users/:id
+- GET /health
 
-GET /health
-
-Response:
-
-```json
-{
-  "success": true,
-  "message": "API is running successfully.",
-  "timestamp": "2026-06-07T00:00:00.000Z"
-}
-```
-
-### Create User
-
-POST /users
-
-Request body:
-
-```json
-{
-  "name": "Pratik",
-  "email": "pratik@example.com",
-  "age": 20
-}
-```
-
-### Get All Users
-
-GET /users
-
-### Get User by ID
-
-GET /users/:id
-
-### Update User
-
-PUT /users/:id
-
-### Delete User
-
-DELETE /users/:id
-
-## Validation Rules
-
-- Name is required
-- Email is required
-- Email must be in valid format
-- Age must be a positive number
-
-## Example Test Commands
+## Example Requests
 
 Create a user:
 
@@ -145,6 +113,6 @@ Delete a user:
 curl -X DELETE http://localhost:3000/users/<ID>
 ```
 
-## Submission Notes
+## Notes
 
-This project is ready for internship submission as a complete REST API implementation with clean structure, validation, and documentation.
+This version is ready for internship submission and demonstrates MongoDB persistence, clean route/controller separation, and modern Express development practices.
